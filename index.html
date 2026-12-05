@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hunter Hall | Mechanical Engineering &amp; Mathematics Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slateDark: '#0b1120',
+            navyCard: '#111827',
+            wfGold: '#d4af37',
+            wfAmber: '#f59e0b',
+            steelBlue: '#38bdf8',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle architectural blueprint grid background */
+    .blueprint-grid {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    }
+    .blueprint-grid-light {
+      background-size: 28px 28px;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-400/30 selection:text-slate-900">
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white border border-amber-400/50 shadow-2xl rounded-xl px-4 py-3 flex items-center gap-3 text-sm font-medium">
+      <i class="fa-solid fa-circle-check text-amber-400 text-base"></i>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-800/90 text-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Monogram -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-extrabold flex items-center justify-center text-sm tracking-tighter shadow-md group-hover:scale-105 transition-transform">
+            HH
+          </div>
+          <div>
+            <span class="font-bold text-base tracking-tight text-white block leading-none">HUNTER HALL</span>
+            <span class="font-mono text-[11px] text-amber-400/90 tracking-wider uppercase block mt-0.5">MECH ENG &bull; MATH '28</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+          <a href="#about" class="hover:text-amber-400 transition-colors">About</a>
+          <a href="#featured" class="hover:text-amber-400 transition-colors">Featured</a>
+          <a href="#projects" class="hover:text-amber-400 transition-colors">All 16+ Projects</a>
+          <a href="#experience" class="hover:text-amber-400 transition-colors">Experience</a>
+          <a href="#skills" class="hover:text-amber-400 transition-colors">Skills</a>
+          <a href="#contact" class="hover:text-amber-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="hidden sm:flex items-center gap-2.5">
+          <button onclick="copyText(window.location.href, 'Portfolio URL copied to clipboard!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-mono flex items-center gap-1.5 transition-colors" title="Copy URL for Resume Header">
+            <i class="fa-solid fa-link text-amber-400"></i>
+            <span>Copy Link</span>
+          </button>
+          <a href="#contact" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs shadow-sm transition-colors">
+            Contact
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">About</a>
+      <a href="#featured" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Featured Projects</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Full Project Archive (16+)</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Experience &amp; Research</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Technical Skills</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-amber-400 hover:bg-slate-800">Contact &amp; Resume Info</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative bg-slate-950 text-white blueprint-grid overflow-hidden border-b border-slate-800">
+    <!-- Ambient Decorative Glows -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-10 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-22 lg:py-24 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Column: Intro -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-mono text-amber-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>SEEKING SUMMER 2027 MECHANICAL ENGINEERING INTERNSHIPS &bull; ACROSS NC &amp; OPEN TO RELOCATION</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            Hunter Hall
+          </h1>
+
+          <p class="text-lg sm:text-xl font-semibold text-sky-300">
+            Mechanical Engineering &amp; Mathematics Student &bull; Wake Forest University ('28)
+          </p>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Hands-on engineer and builder specializing in <span class="text-white font-medium">mechanical design</span>, <span class="text-white font-medium">SOLIDWORKS kinematics</span>, <span class="text-white font-medium">embedded control systems</span>, <span class="text-white font-medium">structural materials testing</span>, and <span class="text-white font-medium">electro-mechanical prototyping</span>.
+          </p>
+
+          <!-- Primary CTA Row -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#projects" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 flex items-center gap-2 transition-all">
+              <i class="fa-solid fa-compass-drafting"></i>
+              <span>Explore All 16 Projects</span>
+            </a>
+            <button onclick="copyText('hunterhall3401@gmail.com', 'Email copied: hunterhall3401@gmail.com')" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-sm font-medium flex items-center gap-2 transition-colors">
+              <i class="fa-regular fa-envelope text-amber-400"></i>
+              <span>hunterhall3401@gmail.com</span>
+            </button>
+            <span class="px-3.5 py-3 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-400 text-xs font-mono">
+              <i class="fa-solid fa-location-dot text-sky-400 mr-1.5"></i>NC &bull; US Citizen
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Column: Academic & Engineering Snapshot Card -->
+        <div class="lg:col-span-4">
+          <div class="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+              <div>
+                <p class="font-mono text-xs text-slate-400 uppercase tracking-wider">Academic Standing</p>
+                <p class="text-lg font-bold text-white mt-0.5">Wake Forest University</p>
+              </div>
+              <div class="text-right">
+                <span class="inline-block px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 font-mono font-bold text-base">
+                  3.88 GPA
+                </span>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-graduation-cap text-amber-400 mt-1"></i>
+                <div>
+                  <p class="text-white font-medium">B.S. in Engineering (Mechanical)</p>
+                  <p class="text-slate-400 text-xs">Minor in Mathematics &bull; Expected May 2028</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-award text-sky-400 mt-1"></i>
+                <div>
+                  <p class="text-white font-medium">Honors &amp; Recognition</p>
+                  <p class="text-slate-400 text-xs">Dean's List (All Semesters), Merit Scholarship, URECA-X Research Award, Student Marshal (2026)</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-chalkboard-user text-emerald-400 mt-1"></i>
+                <div>
+                  <p class="text-white font-medium">Undergraduate Teaching Assistant</p>
+                  <p class="text-slate-400 text-xs">Materials &amp; Mechanics; Electric Circuits &amp; Control Systems (95+ students coached)</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-gears text-purple-400 mt-1"></i>
+                <div>
+                  <p class="text-white font-medium">Labs &amp; Competition Teams</p>
+                  <p class="text-slate-400 text-xs">Innovation Studio Team Lead, Formula SAE Powertrain, Wireless Sensing Research, Robotics Treasurer</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Highlights Strip -->
+      <div class="mt-12 pt-8 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
+          <div class="font-mono text-sky-400 font-bold text-lg">16+ Builds</div>
+          <div class="text-xs text-slate-400 mt-0.5">CAD, Controls &amp; Circuits</div>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
+          <div class="font-mono text-emerald-400 font-bold text-lg">15+ Systems</div>
+          <div class="text-xs text-slate-400 mt-0.5">CNC, Laser, 3D &amp; Shop Cert.</div>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
+          <div class="font-mono text-amber-400 font-bold text-lg">$610k+</div>
+          <div class="text-xs text-slate-400 mt-0.5">Lab Hardware Maintained</div>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
+          <div class="font-mono text-sky-400 font-bold text-lg">95 Students</div>
+          <div class="text-xs text-slate-400 mt-0.5">Coached as Engineering TA</div>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
+          <div class="font-mono text-emerald-400 font-bold text-lg">FSAE &amp; RF</div>
+          <div class="text-xs text-slate-400 mt-0.5">Powertrain &amp; IEEE Research</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Engineering Approach Section -->
+  <section id="about" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600">01 // Engineering Philosophy</span>
+          <h2 class="text-3xl font-bold text-slate-900 mt-2 tracking-tight">Bridging Analytical Math, CAD Design &amp; Physical Fabrication</h2>
+          <p class="text-slate-600 mt-4 leading-relaxed text-sm sm:text-base">
+            As a junior Mechanical Engineering student with a Mathematics minor at Wake Forest University, I approach engineering problems from both sides: deriving the governing mechanics, gear ratios, or control laws on paper, and verifying them on the shop floor or test bench.
+          </p>
+          <p class="text-slate-600 mt-3 leading-relaxed text-sm sm:text-base">
+            Whether sizing 3-phase AC gear reductions for a museum-grade plastics shredder, testing reinforced 3D-printed beams on a Tinius Olsen machine, or writing closed-loop vision and IMU stabilization code, I focus on robust tolerances, safety, and measurable performance.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-amber-400/70 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-cubes text-lg"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Mechanical Design &amp; Kinematics</h3>
+            <p class="text-slate-600 text-xs sm:text-sm mt-1.5 leading-relaxed">
+              Multi-part SOLIDWORKS assemblies, compound gear trains, shaft/bearing sizing, interference studies, and regulatory safety guarding.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-sky-400/70 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-600 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-microchip text-lg"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Mechatronics &amp; Closed-Loop Control</h3>
+            <p class="text-slate-600 text-xs sm:text-sm mt-1.5 leading-relaxed">
+              Arduino &amp; ESP32 embedded firmware, PID tuning, IMU sensor fusion, servo actuation, and OpenCV computer-vision tracking.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-emerald-400/70 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-vial-circle-check text-lg"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Materials &amp; Benchtop Validation</h3>
+            <p class="text-slate-600 text-xs sm:text-sm mt-1.5 leading-relaxed">
+              Universal testing machine (Tinius Olsen) load-deflection characterization, oscilloscope/function generator diagnostics, and RF bench testing.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-purple-400/70 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-600 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-wrench text-lg"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Rapid Prototyping &amp; Shop Leadership</h3>
+            <p class="text-slate-600 text-xs sm:text-sm mt-1.5 leading-relaxed">
+              Certified across 15+ fabrication systems (FDM/SLA 3D printing, CNC, laser cutting, welding, soldering) leading campus special builds.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Resume Projects Spotlight -->
+  <section id="featured" class="py-16 bg-slate-900 text-white blueprint-grid border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-400">02 // Highlighted Resume Builds</span>
+          <h2 class="text-3xl font-bold text-white mt-2 tracking-tight">Featured Engineering Projects</h2>
+          <p class="text-slate-400 text-sm mt-1 max-w-2xl">
+            Core multidisciplinary builds highlighted on my engineering resume—spanning industrial power transmission, precision CAD kinematics, flight stabilization, and computer vision.
+          </p>
+        </div>
+          <a href="#projects" class="inline-flex items-center gap-2 text-xs font-mono text-amber-400 hover:text-amber-300 transition-colors">
+            <span>JUMP TO ALL 16+ PROJECTS</span>
+            <i class="fa-solid fa-arrow-down"></i>
+          </a>
+      </div>
+
+      <!-- 4 Featured Cards Grid -->
+      <div id="featured-grid" class="grid md:grid-cols-2 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Interactive Filterable Project Archive (All 16 Projects) -->
+  <section id="projects" class="py-18 py-16 bg-slate-50 blueprint-grid-light border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600">03 // Complete Engineering Archive</span>
+          <h2 class="text-3xl font-bold text-slate-900 mt-2 tracking-tight">All 16+ Engineering &amp; Fabrication Projects</h2>
+          <p class="text-slate-600 text-sm mt-1">
+            Filter by engineering discipline or search by tool/keyword. Click any project card for full technical architecture and outcomes.
+          </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full lg:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input id="project-search" type="text" placeholder="Search SOLIDWORKS, PID, EKG..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 shadow-sm" />
+        </div>
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div id="filter-bar" class="flex flex-wrap items-center gap-2 mb-8">
+        <button data-filter="All" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white shadow-sm transition-all">
+          All Projects (16+)
+        </button>
+        <button data-filter="Mechanical & CAD" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-slate-900 transition-all">
+          <i class="fa-solid fa-gears mr-1.5 text-amber-600"></i>Mechanical &amp; CAD (4)
+        </button>
+        <button data-filter="Robotics & Controls" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-slate-900 transition-all">
+          <i class="fa-solid fa-robot mr-1.5 text-sky-600"></i>Robotics &amp; Controls (4)
+        </button>
+        <button data-filter="Electronics & Sensing" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-slate-900 transition-all">
+          <i class="fa-solid fa-bolt mr-1.5 text-emerald-600"></i>Electronics &amp; Sensing (5)
+        </button>
+        <button data-filter="Fabrication & Builds" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-slate-900 transition-all">
+          <i class="fa-solid fa-hammer mr-1.5 text-purple-600"></i>Fabrication &amp; Builds (3)
+        </button>
+      </div>
+
+      <!-- Empty State Message -->
+      <div id="no-results" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-200">
+        <i class="fa-solid fa-folder-open text-3xl text-slate-400 mb-2"></i>
+        <p class="text-slate-700 font-semibold">No matching projects found</p>
+        <p class="text-slate-500 text-sm mt-1">Try clearing your search term or selecting "All Projects".</p>
+        <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+          Reset Filters
+        </button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience, Research & Leadership Timeline -->
+  <section id="experience" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600">04 // Experience &amp; Campus Leadership</span>
+        <h2 class="text-3xl font-bold text-slate-900 mt-2 tracking-tight">Engineering Roles, Research &amp; Teams</h2>
+      </div>
+
+      <div class="space-y-5">
+        <!-- Role 1 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-400 transition-colors">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Special Projects Team Leader &amp; Student Staffer</h3>
+              <p class="text-sm font-semibold text-amber-700">Innovation Studio &mdash; Wake Forest University (NC)</p>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-900 text-amber-400 font-mono text-xs font-medium self-start">
+              Oct 2025 &ndash; Present
+            </span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-600 list-disc list-inside">
+            <li>Designed and fabricated custom mechanical demonstration models for engineering faculty, including a physical assembly illustrating frequency and vibration resonance/mode shapes for the Department Chair.</li>
+            <li>Certified proficient across 15+ prototyping and fabrication systems (3D printers, laser cutters, CNC, shop machinery); coached students and faculty on DFM, CAD translation, and safe equipment operation.</li>
+          </ul>
+        </div>
+
+        <!-- Role 2 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-sky-400 transition-colors">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Undergraduate Teaching Assistant &mdash; Materials &amp; Mechanics; Circuits &amp; Control Systems</h3>
+              <p class="text-sm font-semibold text-sky-700">Wake Forest University &mdash; Department of Engineering</p>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-900 text-sky-400 font-mono text-xs font-medium self-start">
+              Aug 2026 &ndash; Present &bull; Incoming Jan 2027
+            </span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-600 list-disc list-inside">
+            <li><strong>Materials &amp; Mechanics (Aug 2026 &ndash; Present):</strong> Hold twice-weekly office hours (5+ hrs/week) coaching 47 students on stress/strain analysis and material properties; maintain and calibrate $10,000+ in mechanical testing equipment with three faculty instructors.</li>
+            <li><strong>Electric Circuits &amp; Control Systems (Incoming Jan 2027):</strong> Will guide 48 students (8+ hrs/week) across lectures, labs, and office hours on circuit analysis, breadboarding, and test instrumentation ($600,000+ lab hardware) while developing an open-source lab manual repository.</li>
+          </ul>
+        </div>
+
+        <!-- Role 3 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition-colors">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Undergraduate Researcher</h3>
+              <p class="text-sm font-semibold text-emerald-700">Wireless Sensing and Communications Research Group &mdash; Wake Forest University</p>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-900 text-emerald-400 font-mono text-xs font-medium self-start">
+              Aug 2026 &ndash; Present
+            </span>
+          </div>
+          <p class="mt-3 text-sm text-slate-600">
+            Designing, prototyping, and experimentally validating a reconfigurable receiving antenna within a 4-person research team to meet targeted IEEE wireless sensing and communication specifications, conducting iterative RF/mechanical integration and benchtop testing.
+          </p>
+        </div>
+
+        <!-- Role 4 & 5 Grid -->
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-400 transition-colors">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Powertrain Subteam Member</h3>
+                <p class="text-xs font-semibold text-amber-700 mt-0.5">Formula Wake (Formula SAE)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 text-amber-400 font-mono text-[11px]">Oct 2026 &ndash; Present</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">
+              Modeled and simulated custom powertrain components (engine mounting brackets, intake, and drivetrain hardware) in SOLIDWORKS to verify structural integrity, cross-subteam interface tolerances, and Formula SAE rule compliance.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-sky-400 transition-colors">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Treasurer &amp; Robotics Builder</h3>
+                <p class="text-xs font-semibold text-sky-700 mt-0.5">Wake Forest University Robotics Club</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 text-sky-400 font-mono text-[11px]">Sep 2025 &ndash; Present</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">
+              Managed a $1,250+ annual budget, reviewing part requests and partnering with the President on spending; designed, assembled, and programmed autonomous and remote-controlled robotics platforms.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills & Coursework Matrix -->
+  <section id="skills" class="py-16 bg-slate-950 text-white blueprint-grid border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-400">05 // Technical Toolkit</span>
+        <h2 class="text-3xl font-bold text-white mt-2 tracking-tight">Skills, Instrumentation &amp; Coursework</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- CAD & Simulation -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <div class="flex items-center gap-2.5 text-amber-400 font-mono text-xs uppercase tracking-wider font-semibold mb-4">
+            <i class="fa-solid fa-compass-drafting text-base"></i>
+            <span>CAD &amp; Simulation</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">SOLIDWORKS</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Autodesk Inventor Pro</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Fusion 360</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">AutoCAD</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">SPICE</span>
+          </div>
+        </div>
+
+        <!-- Software, Programming & Embedded -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <div class="flex items-center gap-2.5 text-sky-400 font-mono text-xs uppercase tracking-wider font-semibold mb-4">
+            <i class="fa-solid fa-code text-base"></i>
+            <span>Software, Programming &amp; Embedded</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Python</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">MATLAB</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">OpenCV</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Arduino IDE</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">ESP32 / Arduino</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">KiCad</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">MS Office (Excel, Word, PowerPoint)</span>
+          </div>
+        </div>
+
+        <!-- Fabrication & Lab Equipment -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <div class="flex items-center gap-2.5 text-emerald-400 font-mono text-xs uppercase tracking-wider font-semibold mb-4">
+            <i class="fa-solid fa-screwdriver-wrench text-base"></i>
+            <span>Fabrication &amp; Lab Equipment</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">3D Printing (15+ Systems Cert.)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Laser Cutting</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">CNC Machining</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Welding &amp; Soldering</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Tinius Olsen UTM</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Oscilloscope</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Function Generator</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">DC Power Supply</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Digital Multimeter</span>
+          </div>
+        </div>
+
+        <!-- Languages -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <div class="flex items-center gap-2.5 text-purple-400 font-mono text-xs uppercase tracking-wider font-semibold mb-4">
+            <i class="fa-solid fa-language text-base"></i>
+            <span>Languages</span>
+          </div>
+          <p class="text-sm font-semibold text-white">Spanish &mdash; Upper Intermediate</p>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+            Proficient reading, writing, and listening; conversational speaking across everyday and complex topics.
+          </p>
+        </div>
+
+        <!-- Relevant Coursework -->
+        <div class="md:col-span-2 bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <div class="flex items-center gap-2.5 text-amber-400 font-mono text-xs uppercase tracking-wider font-semibold mb-4">
+            <i class="fa-solid fa-book-open text-base"></i>
+            <span>Relevant Coursework</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Heat Transfer</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Thermodynamics I</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Fluid Mechanics</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Mechanics of Materials</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Statics &amp; Dynamics</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Electric Circuits &amp; Control Systems</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Mechanical CAD I</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Linear Algebra &amp; Differential Equations</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">Multivariable Calculus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Recruiter Closing Section -->
+  <footer id="contact" class="bg-slate-100 text-slate-800 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600">06 // Summer 2027 Internship &amp; Direct Contact</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Summer 2027 Engineering Internship Availability</h2>
+            <p class="text-slate-600 text-sm sm:text-base max-w-2xl">
+              Seeking a Summer 2027 Mechanical Engineering internship across NC or open to relocation. Bringing a 3.88 GPA, hands-on CAD and shop fabrication experience, lab testing background, and Spanish (Upper Intermediate) communication skills.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-mono text-xs font-medium">3.88 GPA</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-mono text-xs font-medium">US Citizen</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-mono text-xs font-medium">Spanish &mdash; Upper Intermediate</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-mono text-xs font-medium">Across NC / Relocation Ready</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="copyText('hunterhall3401@gmail.com', 'Email copied: hunterhall3401@gmail.com')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium flex items-center gap-2 transition-colors shadow-sm">
+                <i class="fa-regular fa-copy text-amber-400"></i>
+                <span>hunterhall3401@gmail.com</span>
+              </button>
+              <button onclick="copyText('336-467-3704', 'Phone copied: 336-467-3704')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-sm font-mono flex items-center gap-2 transition-colors">
+                <i class="fa-solid fa-phone text-amber-600"></i>
+                <span>336-467-3704</span>
+              </button>
+              <!-- Replace href="#" with your published 1-page resume PDF/Doc link before going live -->
+              <a href="#" onclick="showToast('Add your published resume link to the href attribute.'); return false;" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold flex items-center gap-2 transition-colors shadow-sm">
+                <i class="fa-regular fa-file-lines"></i>
+                <span>1-Page Resume Link</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Design & Validation Workflow Callout -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-slate-900 text-slate-200 p-5 sm:p-6 border border-slate-800">
+              <div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase font-semibold mb-3">
+                <i class="fa-solid fa-gears"></i>
+                <span>Design &amp; Validation Workflow</span>
+              </div>
+              <ol class="space-y-3 text-xs sm:text-sm">
+                <li class="flex items-start gap-3">
+                  <span class="font-mono font-bold text-amber-400 shrink-0">01.</span>
+                  <div>
+                    <span class="font-semibold text-white">CAD &amp; Tolerance Modeling:</span>
+                    <span class="text-slate-300"> Gear ratios, kinematics, and stack-up checks in SOLIDWORKS &amp; CAD tools.</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono font-bold text-sky-400 shrink-0">02.</span>
+                  <div>
+                    <span class="font-semibold text-white">Rapid Fabrication &amp; Lab Testing:</span>
+                    <span class="text-slate-300"> 3D printing, CNC/shop builds, Tinius Olsen load testing, and bench diagnostics.</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono font-bold text-emerald-400 shrink-0">03.</span>
+                  <div>
+                    <span class="font-semibold text-white">Control/Data Iteration:</span>
+                    <span class="text-slate-300"> Sensor feedback, PID/vision tuning, and empirical performance refinement.</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono font-bold text-purple-400 shrink-0">04.</span>
+                  <div>
+                    <span class="font-semibold text-white">Safety &amp; Documentation:</span>
+                    <span class="text-slate-300"> Guarding compliance, manufacturability notes, and clear technical guides.</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <p>&copy; 2026 Hunter Hall &bull; Mechanical Engineering &amp; Mathematics &bull; Wake Forest University</p>
+          <p class="font-mono">NC &bull; US Citizen</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Project Engineering Details Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-3xl max-w-3xl w-full border border-slate-200 shadow-2xl overflow-hidden my-auto transform transition-all">
+      <!-- Modal Top Schematic Header -->
+      <div class="relative bg-slate-950 text-white p-6 sm:p-8 blueprint-grid border-b border-slate-800">
+        <button id="close-modal-btn" aria-label="Close modal" class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+            Category
+          </span>
+          <span id="modal-featured-badge" class="hidden px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40">
+            <i class="fa-solid fa-star mr-1"></i>Featured on Resume
+          </span>
+        </div>
+
+        <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold text-white tracking-tight pr-10">
+          Project Title
+        </h3>
+        <p id="modal-subtitle" class="text-slate-300 text-sm mt-1.5">
+          Project Subtitle
+        </p>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-8 space-y-6 max-h-[75vh] overflow-y-auto">
+        <!-- Multi-Media Gallery Stage & Controls (Images, Video Player & Drawing Zoom) -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">
+              <i class="fa-solid fa-photo-film mr-1.5 text-amber-600"></i>Project Media &amp; CAD Inspection
+            </span>
+            <div class="flex items-center gap-2">
+              <span id="media-counter" class="font-mono text-xs text-slate-500">1 / 1</span>
+              <button id="toggle-zoom-btn" type="button" onclick="toggleMediaZoom()" class="hidden px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-mono text-[11px] font-semibold transition-colors">
+                <i class="fa-solid fa-magnifying-glass-plus mr-1"></i><span id="zoom-label">Inspect Zoom</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="modal-schematic" class="relative w-full min-h-[15rem] sm:min-h-[18rem] rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center p-3 overflow-hidden">
+            <!-- Active Media Item (Image, Video, or Schematic SVG) injected here -->
+          </div>
+
+          <!-- Caption & Previous/Next Switcher -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
+            <p id="media-caption" class="text-xs sm:text-sm text-slate-700 font-medium">
+              Engineering schematic
+            </p>
+            <div id="media-nav-controls" class="flex items-center gap-2 shrink-0">
+              <button id="prev-media-btn" type="button" onclick="stepMedia(-1)" aria-label="Previous media item" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold flex items-center gap-1 transition-colors">
+                <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                <span>Prev</span>
+              </button>
+              <button id="next-media-btn" type="button" onclick="stepMedia(1)" aria-label="Next media item" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold flex items-center gap-1 transition-colors">
+                <span>Next</span>
+                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Thumbnail Strip -->
+          <div id="media-thumbnails" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Engineering Breakdown Grid -->
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 mb-1.5">
+              <i class="fa-solid fa-bullseye mr-1.5"></i>Problem &amp; Engineering Objective
+            </h4>
+            <p id="modal-problem" class="text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-sky-700 mb-1.5">
+              <i class="fa-solid fa-sitemap mr-1.5"></i>Mechanical &amp; Electrical Architecture
+            </h4>
+            <p id="modal-architecture" class="text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Key Outcomes & Metrics -->
+        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+          <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">
+            <i class="fa-solid fa-chart-line mr-1.5"></i>Key Outcomes &amp; Technical Highlights
+          </h4>
+          <ul id="modal-outcomes" class="space-y-1.5 text-sm text-slate-800 list-disc list-inside"></ul>
+        </div>
+
+        <!-- Tools & Tech Stack -->
+        <div>
+          <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Tools, Software &amp; Hardware</h4>
+          <div id="modal-tools" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <span class="text-xs font-mono text-slate-500">Hunter Hall &bull; Engineering Portfolio</span>
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+          Close Breakdown
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic & All 16 Projects Database -->
+  <script>
+    // Custom crisp SVG technical schematics tailored to each engineering project
+    const schematics = {
+      shredder: `
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="24" width="66" height="82" rx="6" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+          <line x1="26" y1="38" x2="72" y2="38" stroke="#38bdf8" stroke-width="1.5"/>
+          <line x1="26" y1="50" x2="72" y2="50" stroke="#38bdf8" stroke-width="1.5"/>
+          <line x1="26" y1="62" x2="72" y2="62" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="49" y="92" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">3-PH AC</text>
+          <rect x="82" y="57" width="32" height="16" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+          <circle cx="136" cy="65" r="24" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4" fill="#1e293b"/>
+          <circle cx="136" cy="65" r="8" stroke="#f59e0b" stroke-width="2"/>
+          <circle cx="184" cy="65" r="34" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="8 4" fill="#1e293b"/>
+          <circle cx="184" cy="65" r="10" stroke="#f59e0b" stroke-width="2"/>
+          <polygon points="232,20 304,20 290,52 246,52" stroke="#10b981" stroke-width="2" fill="#0f172a"/>
+          <rect x="236" y="52" width="64" height="54" rx="4" stroke="#10b981" stroke-width="2" fill="#0f172a"/>
+          <path d="M248 70 L258 84 L268 70 L278 84 L288 70" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="268" y="99" fill="#10b981" font-family="monospace" font-size="8" text-anchor="middle">SAFETY GUARD</text>
+        </svg>`,
+      clock: `
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="95" cy="65" r="48" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+          <circle cx="95" cy="65" r="41" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="95" y1="65" x2="95" y2="32" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+          <line x1="95" y1="65" x2="122" y2="75" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="95" y1="65" x2="72" y2="88" stroke="#10b981" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="95" cy="65" r="5" fill="#f59e0b"/>
+          <circle cx="205" cy="48" r="22" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" fill="#1e293b"/>
+          <circle cx="205" cy="48" r="6" stroke="#f59e0b" stroke-width="1.5"/>
+          <circle cx="242" cy="78" r="30" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4" fill="#1e293b"/>
+          <circle cx="242" cy="78" r="9" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="225" y="121" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">12:1 &amp; 60:1 GEAR TRAIN</text>
+        </svg>`,
+      tvc: `
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="160,12 142,42 178,42" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+          <rect x="142" y="42" width="36" height="46" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+          <polygon points="142,72 124,90 142,88" stroke="#f59e0b" stroke-width="2" fill="#1e293b"/>
+          <polygon points="178,72 196,90 178,88" stroke="#f59e0b" stroke-width="2" fill="#1e293b"/>
+          <polygon points="150,88 170,88 176,106 144,106" stroke="#f59e0b" stroke-width="2" fill="#1e293b" transform="rotate(-12 160 88)"/>
+          <path d="M153 108 L160 124 L167 108" stroke="#ef4444" stroke-width="2" transform="rotate(-12 160 88)"/>
+          <path d="M92 65 A34 34 0 0 1 112 36" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <path d="M228 65 A34 34 0 0 0 208 36" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="64" y="68" fill="#10b981" font-family="monospace" font-size="9">PITCH/YAW</text>
+          <text x="218" y="68" fill="#10b981" font-family="monospace" font-size="9">IMU + BARO</text>
+        </svg>`,
+      turret: `
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="34" y="88" width="64" height="22" rx="4" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+          <rect x="52" y="56" width="28" height="32" rx="4" stroke="#f59e0b" stroke-width="2" fill="#1e293b"/>
+          <rect x="44" y="34" width="44" height="22" rx="4" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+          <circle cx="58" cy="45" r="5" stroke="#10b981" stroke-width="2"/>
+          <circle cx="76" cy="45" r="3" fill="#ef4444"/>
+          <line x1="79" y1="45" x2="245" y2="45" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <rect x="225" y="24" width="46" height="42" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+          <circle cx="248" cy="45" r="8" stroke="#f59e0b" stroke-width="2"/>
+          <text x="248" y="82" fill="#10b981" font-family="monospace" font-size="9" text-anchor="middle">OPENCV LOCK</text>
+        </svg>`,
+      beam: `
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="56,82 44,104 68,104" stroke="#94a3b8" stroke-width="2" fill="#1e293b"/>
+          <polygon points="264,82 252,104 276,104" stroke="#94a3b8" stroke-width="2" fill="#1e293b"/>
+          <path d="M40 66 Q160 88 280 66 L280 80 Q160 102 40 80 Z" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+          <path d="M44 73 Q160 95 276 73" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <line x1="160" y1="18" x2="160" y2="68" stroke="#ef4444" stroke-width="2.5"/>
+          <polygon points="160,72 153,60 167,60" fill="#ef4444"/>
+          <text x="160" y="14" fill="#ef4444" font-family="monospace" font-size="9" text-anchor="middle">LOAD F (TINIUS OLSEN)</text>
+          <text x="160" y="118" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">REINFORCED COMPOSITE CORE</text>
+        </svg>`,
+      pid: `
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="24" y1="98" x2="296" y2="98" stroke="#f59e0b" stroke-width="3"/>
+          <path d="M24 84 Q80 112 135 95 T245 98 L296 98" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="118" y="34" width="68" height="40" rx="6" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+          <circle cx="132" cy="78" r="10" stroke="#94a3b8" stroke-width="2" fill="#1e293b"/>
+          <circle cx="172" cy="78" r="10" stroke="#94a3b8" stroke-width="2" fill="#1e293b"/>
+          <text x="152" y="57" fill="#38bdf8" font-family="monospace" font-size="10" text-anchor="middle">PID LOOP</text>
+          <text x="160" y="118" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">CLOSED-LOOP TRAJECTORY CONVERGENCE</text>
+        </svg>`,
+      ekg: `
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="20" width="284" height="90" rx="8" stroke="#334155" stroke-width="2" fill="#0f172a"/>
+          <path d="M26 72 L78 72 L88 62 L98 72 L112 72 L120 84 L132 30 L144 96 L154 72 L174 72 L188 56 L202 72 L294 72" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="255" y="36" fill="#10b981" font-family="monospace" font-size="9">QRS COMPLEX</text>
+          <text x="64" y="36" fill="#38bdf8" font-family="monospace" font-size="9">IC OP-AMP FILTER</text>
+        </svg>`,
+      hv: `
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="86" y="96" width="68" height="16" rx="3" stroke="#94a3b8" stroke-width="2" fill="#1e293b"/>
+          <rect x="108" y="42" width="24" height="54" stroke="#f59e0b" stroke-width="2" fill="#0f172a"/>
+          <ellipse cx="120" cy="36" rx="28" ry="11" stroke="#38bdf8" stroke-width="2.5" fill="#1e293b"/>
+          <polyline points="148,34 172,24 166,40 196,30" stroke="#38bdf8" stroke-width="2" fill="none"/>
+          <circle cx="222" cy="34" r="14" stroke="#f59e0b" stroke-width="2" fill="#f59e0b" fill-opacity="0.25"/>
+          <rect x="216" y="48" width="12" height="10" fill="#94a3b8"/>
+          <text x="222" y="74" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">WIRELESS E-FIELD</text>
+        </svg>`,
+      alarm: `
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="34" y="46" width="44" height="36" rx="4" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+          <line x1="78" y1="64" x2="242" y2="64" stroke="#ef4444" stroke-width="2" stroke-dasharray="8 4"/>
+          <rect x="242" y="46" width="44" height="36" rx="4" stroke="#10b981" stroke-width="2" fill="#0f172a"/>
+          <circle cx="264" cy="64" r="7" stroke="#f59e0b" stroke-width="2"/>
+          <text x="56" y="98" fill="#38bdf8" font-family="monospace" font-size="9" text-anchor="middle">LASER TX</text>
+          <text x="264" y="98" fill="#10b981" font-family="monospace" font-size="9" text-anchor="middle">SENSOR RX</text>
+        </svg>`,
+      droid: `
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M126 52 A34 34 0 0 1 194 52 Z" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+          <circle cx="160" cy="36" r="6" fill="#ef4444"/>
+          <rect x="126" y="54" width="68" height="44" rx="4" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+          <rect x="112" y="60" width="12" height="48" rx="3" stroke="#f59e0b" stroke-width="2" fill="#1e293b"/>
+          <rect x="196" y="60" width="12" height="48" rx="3" stroke="#f59e0b" stroke-width="2" fill="#1e293b"/>
+          <text x="160" y="122" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">3D-PRINTED CHASSIS + DRIVE + LEDS</text>
+        </svg>`,
+      timeclock: `
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="24" width="174" height="82" rx="6" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+          <rect x="42" y="34" width="150" height="18" rx="3" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+          <text x="117" y="46" fill="#ef4444" font-family="monospace" font-size="9" text-anchor="middle">OCT 26 1985 01:21</text>
+          <rect x="42" y="57" width="150" height="18" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
+          <text x="117" y="69" fill="#10b981" font-family="monospace" font-size="9" text-anchor="middle">DEC 04 2026 08:00</text>
+          <rect x="42" y="80" width="150" height="18" rx="3" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+          <text x="117" y="92" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">MAY 15 2028 12:00</text>
+          <rect x="222" y="32" width="66" height="66" rx="6" stroke="#f59e0b" stroke-width="2" fill="#0f172a"/>
+          <text x="255" y="68" fill="#f59e0b" font-family="monospace" font-size="10" text-anchor="middle">KEYPAD</text>
+        </svg>`,
+      fab: `
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="160,22 232,54 160,86 88,54" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+          <polygon points="88,54 160,86 160,112 88,80" stroke="#f59e0b" stroke-width="2" fill="#1e293b"/>
+          <polygon points="232,54 160,86 160,112 232,80" stroke="#10b981" stroke-width="2" fill="#0f172a"/>
+          <text x="160" y="124" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">PRECISION GEOMETRY &amp; JOINERY</text>
+        </svg>`
+    };
+
+    // Full 16-Project Dataset
+    const projectsData = [
+      {
+        id: 'plastics-shredder',
+        title: 'Medical Plastics Granulator & Gear-Driven Shredder',
+        subtitle: 'Public Museum Exhibit Machine Slated for The Pearl (Charlotte, NC)',
+        category: 'Mechanical & CAD',
+        featured: true,
+        schematic: schematics.shredder,
+        summary: 'Engineered a 3-phase AC-motor, gear-driven medical plastics shredder slated for public museum exhibit at The Pearl, sizing gear reductions, shafts, and housing for reliable torque transmission and strict public-exhibit safety compliance.',
+        metrics: ['3-Phase AC Drive', 'Public Exhibit Safety Compliance', 'The Pearl Exhibit (NC)'],
+        tools: ['Mechanical Design', 'Gear Trains', '3-Phase AC Motor', 'Power Transmission', 'Safety Guarding', 'CAD'],
+        problem: 'Design an educational, durable medical plastics granulator capable of reliably shredding polymer waste while meeting strict public-exhibit safety regulations for a public science museum exhibit in NC.',
+        architecture: 'Coupled a 3-phase AC motor to a multi-stage gear reduction train driving hardened shredding rotors, enclosed inside a rigid structural housing with interlocked feed geometry and pinch-point guarding.',
+        outcomes: [
+          'Sized gear reductions, shafts, and structural housing to sustain continuous torque transmission under varying plastic load spikes.',
+          'Engineered enclosure clearances, feed chutes, and mechanical safety barriers to comply with public museum exhibition standards.',
+          'Delivered a functional electro-mechanical shredder assembly prepared for permanent public display.'
+        ]
+      },
+      {
+        id: 'solidworks-clock',
+        title: 'Full-Scale Analog Clock Mechanism',
+        subtitle: 'Multi-Stage Compound Gear Train, Exploded BOM Drawing & Motion Study',
+        category: 'Mechanical & CAD',
+        featured: true,
+        schematic: schematics.clock,
+        media: [
+          {
+            type: 'image',
+            src: 'exploded-drawing.jpg',
+            caption: 'Exploded-view engineering drawing ("Analog Clock — Final Project Complete", Scale 1:7, Sheet 1 of 1) with 20-item BOM callouts, brass spur gears, pin shafts, dial face, and Section B-B cross-section.',
+            zoomable: true
+          },
+          {
+            type: 'video',
+            src: 'clock-motion-study.mp4',
+            poster: 'exploded-drawing.jpg',
+            caption: '32-second SOLIDWORKS motion study animation showing the exploded assembly sequence, reassembly into the housing, real-time hand movement, and accelerated multi-hand sweep verification.'
+          }
+        ],
+        images: [
+          {
+            src: 'exploded-drawing.jpg',
+            caption: 'Exploded-view engineering drawing with 20-item BOM and Section B-B cross-section'
+          }
+        ],
+        summary: 'Modeled a complete full-scale mechanical clock assembly in SOLIDWORKS featuring concentric nested hand sleeves, a 20-item BOM with brass spur gears and pin shafts, and a compound gear train verified via exploded and accelerated motion studies.',
+        metrics: ['20-Item Engineering BOM', 'Exploded & Motion Study', 'Concentric Hands & Section B-B'],
+        tools: ['SOLIDWORKS', 'Exploded Drawing & BOM', 'Motion Study Animation', 'Gear Trains', 'Tolerance Analysis', '3D Assembly'],
+        problem: 'Create a fully functional, full-scale mechanical clock mechanism in 3D CAD—complete with an exploded-view engineering drawing, BOM callouts, and motion animation—where hour, minute, and second hands rotate coaxially without gear binding or interference.',
+        architecture: 'Designed concentric nested hollow shafts and hand sleeves driven by brass spur gears, pin shafts, front/back face plates, and a dial face, documented with a Scale 1:7 exploded drawing, Section B-B detail, and 32-second motion study.',
+        outcomes: [
+          'Documented all 20 assembly items (brass spur gears, pin shafts, dial face, face plates, fasteners, and hands) in a formal Scale 1:7 exploded engineering drawing with Section B-B.',
+          'Verified exploded disassembly, full reassembly, real-time hand pacing, and accelerated hand-sweep kinematics in a 32-second motion study animation.',
+          'Confirmed clear part spacing, shaft alignment, and coaxial hand motion across the full assembly.'
+        ]
+      },
+      {
+        id: 'tvc-rocket',
+        title: 'Thrust Vector Control (TVC) Model Rocket Gimbal',
+        subtitle: 'Dual-Axis Active Thrust Stabilization & Flight Telemetry',
+        category: 'Robotics & Controls',
+        featured: true,
+        schematic: schematics.tvc,
+        summary: 'Designed, 3D-printed, and assembled a rocket airframe and dual-axis gimbal mount actuated by metal-gear servos, integrated with an Arduino/ESP32 flight controller, IMU, and barometric altimeter for real-time attitude stabilization.',
+        metrics: ['2-Axis Pitch/Yaw Gimbal', 'IMU + Barometer Fusion', 'Custom 3D-Printed Airframe'],
+        tools: ['Arduino', 'ESP32', 'Arduino IDE', '3D Printing', 'IMU Sensor', 'Barometric Altimeter', 'Metal-Gear Servos'],
+        problem: 'Stabilize a model rocket during powered ascent when aerodynamic fins are ineffective at low launch velocities by actively vectoring motor thrust.',
+        architecture: 'Built a lightweight 3D-printed airframe housing a dual-axis concentric gimbal ring driven by high-torque metal-gear servos, governed by an Arduino/ESP32 flight computer reading 6-DOF IMU orientation and barometric altitude.',
+        outcomes: [
+          'Achieved responsive dual-axis pitch and yaw motor deflection with minimal mechanical backlash.',
+          'Implemented real-time sensor polling and corrective servo angle mapping on embedded C++ firmware.',
+          'Integrated full avionics bay, structural bulkheads, and motor mount into a modular 3D-printed airframe.'
+        ]
+      },
+      {
+        id: 'cv-pan-tilt-turret',
+        title: 'Computer-Vision Target-Tracking Pan-Tilt Turret',
+        subtitle: 'Closed-Loop ESP32-CAM, OpenCV & Arduino Laser Tracking System',
+        category: 'Robotics & Controls',
+        featured: true,
+        schematic: schematics.turret,
+        summary: 'Built a dual-axis pan-tilt tracking system integrating an ESP32-CAM, Arduino microcontroller, servos, and targeting laser with an OpenCV vision pipeline to detect and track colors, shapes, and specific faces in real time.',
+        metrics: ['Color, Shape & Face Lock', 'OpenCV + Serial Pipeline', 'Dual-Axis Servo Actuation'],
+        tools: ['ESP32-CAM', 'OpenCV', 'Python', 'Arduino IDE', 'Serial Communication', 'Servos', '3D Printing'],
+        problem: 'Develop an automated optical tracking platform capable of identifying specific visual targets and smoothly centering a physical laser pointer onto moving objects.',
+        architecture: 'Streamed live video frames from an ESP32-CAM into a Python/OpenCV processing pipeline for color thresholding, contour shape detection, and facial recognition, transmitting pixel-error coordinates over serial to an Arduino servo controller.',
+        outcomes: [
+          'Implemented multi-mode tracking supporting HSV color isolation, geometric shape recognition, and Haar/facial detection.',
+          'Tuned proportional pan-tilt servo step responses to eliminate overshoot and maintain smooth lock on moving targets.',
+          'Designed custom 3D-printed brackets aligning the camera optical axis with the targeting laser.'
+        ]
+      },
+      {
+        id: 'tinius-olsen-beam',
+        title: 'Composite-Reinforced 3D-Printed Beam (Tinius Olsen Testing)',
+        subtitle: 'Structural Bending Design & Universal Testing Machine Validation',
+        category: 'Mechanical & CAD',
+        featured: false,
+        schematic: schematics.beam,
+        summary: 'Custom-designed and 3D-printed a structural beam with an internal reinforcing rod, testing it to failure on a Tinius Olsen universal testing machine to compare empirical load-deflection behavior against mechanics-of-materials theory.',
+        metrics: ['Tinius Olsen UTM Tested', 'Rod-Reinforced Composite', 'Analytical vs. Empirical Validation'],
+        tools: ['SOLIDWORKS', '3D Printing', 'Tinius Olsen UTM', 'Mechanics of Materials', 'Data Analysis'],
+        problem: 'Overcome the anisotropic tensile limitations of standard FDM 3D-printed polymers under three-point bending by embedding a longitudinal reinforcing rod.',
+        architecture: 'Modeled a custom beam cross-section with a precision internal channel for a reinforcing rod, fabricated the specimen, and subjected it to controlled transverse loading on a Tinius Olsen UTM.',
+        outcomes: [
+          'Captured real-time load-versus-deflection curves through elastic bending and ultimate failure.',
+          'Compared experimental stiffness and peak load capacity against theoretical composite beam bending equations.',
+          'Demonstrated practical understanding of stress concentration, delamination, and hybrid material reinforcement.'
+        ]
+      },
+      {
+        id: 'pid-line-robot',
+        title: 'Closed-Loop PID Line-Following Autonomous Robot',
+        subtitle: 'Custom 3D-Printed Mobile Chassis & Discrete PID Trajectory Control',
+        category: 'Robotics & Controls',
+        featured: false,
+        schematic: schematics.pid,
+        summary: 'Designed and 3D-printed an autonomous wheeled robot programmed with a closed-loop PID controller and optical reflectance sensors to accurately track straight-line and curved paths without oscillation.',
+        metrics: ['Closed-Loop PID Tuning', 'Custom 3D-Printed Chassis', 'Optical Array Feedback'],
+        tools: ['Arduino IDE', 'C++', 'PID Control', 'IR/Optical Sensors', 'DC Motors', '3D Printing'],
+        problem: 'Eliminate bang-bang steering oscillation on a small autonomous mobile robot so it maintains high-speed straight-line tracking with minimal lateral error.',
+        architecture: 'Integrated downward-facing optical sensors, dual DC gearmotors with motor driver, and a microcontroller executing a discrete Proportional-Integral-Derivative control loop.',
+        outcomes: [
+          'Systematically tuned Kp, Ki, and Kd gains to minimize steady-state offset and transient overshoot.',
+          'Packaged sensors, battery, and drive electronics cleanly into a custom 3D-printed chassis.'
+        ]
+      },
+      {
+        id: 'ic-ekg-circuit',
+        title: 'Analog IC-Based Electrocardiogram (EKG) Circuit',
+        subtitle: 'Biopotential Signal Conditioning, Filtering & Live Cardiac Acquisition',
+        category: 'Electronics & Sensing',
+        featured: false,
+        schematic: schematics.ekg,
+        summary: 'Constructed a working analog electrocardiogram circuit using instrumentation and operational amplifier ICs to amplify millivolt cardiac biopotentials, reject 60 Hz noise, and display live QRS waveforms.',
+        metrics: ['Live QRS Waveform Capture', 'High-CMRR Amplification', 'Analog Bandpass Filtering'],
+        tools: ['Analog ICs (Op-Amps / In-Amps)', 'Breadboarding', 'Oscilloscope', 'Signal Filtering', 'Circuit Analysis'],
+        problem: 'Extract a clean, readable human heart electrical signal (1–3 mV amplitude) buried inside ambient 60 Hz mains interference and muscle noise.',
+        architecture: 'Cascaded a high-common-mode-rejection differential amplifier stage with active bandpass filtering and gain stages powered by dual-rail supply, verified on a benchtop oscilloscope.',
+        outcomes: [
+          'Successfully captured real-time P-QRS-T cardiac complexes on an oscilloscope.',
+          'Applied analog filter design and impedance matching principles to suppress baseline drift and high-frequency noise.'
+        ]
+      },
+      {
+        id: 'tesla-coil',
+        title: 'Small-Scale Tesla Coil (Wireless Power Transfer)',
+        subtitle: 'High-Voltage Resonant Transformer & Near-Field Energy Transmission',
+        category: 'Electronics & Sensing',
+        featured: false,
+        schematic: schematics.hv,
+        summary: 'Wound and tuned a small-scale solid-state/spark-gap resonant Tesla coil capable of generating high-frequency electric fields that wirelessly illuminate nearby gas-discharge and incandescent bulbs.',
+        metrics: ['Wireless Bulb Illumination', 'LC Resonant Tuning', 'High-Voltage Safety'],
+        tools: ['Electromagnetics', 'Resonant Circuits', 'Coil Winding', 'Soldering', 'High-Voltage Testing'],
+        problem: 'Demonstrate inductive and capacitive resonant energy transfer across an air gap without physical conductors.',
+        architecture: 'Matched primary tank circuit capacitance and inductance to the secondary air-core coil natural resonant frequency with a spherical/toroidal top load.',
+        outcomes: [
+          'Achieved strong near-field electric field coupling capable of lighting handheld bulbs wirelessly.',
+          'Gained hands-on insight into magnetic coupling coefficients, Q-factor, and high-voltage insulation.'
+        ]
+      },
+      {
+        id: 'van-de-graaff',
+        title: 'Small-Scale Van de Graaff Electrostatic Generator',
+        subtitle: 'Triboelectric Charge Transport & High-Potential Accumulation',
+        category: 'Electronics & Sensing',
+        featured: false,
+        schematic: schematics.hv,
+        summary: 'Fabricated a functional belt-driven Van de Graaff electrostatic generator utilizing triboelectric charge transfer and corona discharge combs to accumulate high static potential on an isolated dome.',
+        metrics: ['Electrostatic Charge Separation', 'Motorized Belt Drive', 'Corona Comb Assembly'],
+        tools: ['Electrostatics', 'Mechanical Assembly', 'DC Motor Drive', 'Fabrication'],
+        problem: 'Build a reliable mechanical-to-electrostatic energy converter capable of generating visible electrostatic discharges.',
+        architecture: 'Combined a motorized dielectric belt running over dissimilar roller materials with upper and lower charge-collecting combs housed inside an insulating column supporting a conductive dome.',
+        outcomes: [
+          'Generated repeatable high-voltage electrostatic charge accumulation and spark discharge.',
+          'Balanced belt tension, roller alignment, and humidity/insulation leakage paths.'
+        ]
+      },
+      {
+        id: 'laser-alarm',
+        title: 'Laser Sensor Intruder Alarm System',
+        subtitle: 'Optical Tripwire Detection & Latching Trigger Circuit',
+        category: 'Electronics & Sensing',
+        featured: false,
+        schematic: schematics.alarm,
+        summary: 'Engineered an optical perimeter security system pairing a collimated laser emitter with a photodetector voltage-divider comparator circuit to trigger an audible and visual alarm when the beam is interrupted.',
+        metrics: ['Millisecond Beam-Break Response', 'Comparator Trigger Logic', 'Optical Alignment'],
+        tools: ['Photodetectors', 'Analog Comparators', 'Laser Diode', 'Breadboarding', 'Multimeter'],
+        problem: 'Detect physical intrusion across an open doorway or perimeter using a low-power optical beam with reliable threshold discrimination.',
+        architecture: 'Focused a laser diode onto a shielded photoresistor/photodiode receiver feeding a threshold comparator and transistor driver stage for a buzzer/LED alert.',
+        outcomes: [
+          'Shielded the optical receiver to prevent false triggers from ambient room lighting.',
+          'Verified switching thresholds and response latency using a digital multimeter and bench power supply.'
+        ]
+      },
+      {
+        id: 'r2d2-droid',
+        title: 'R2-D2 Scale Model Droid',
+        subtitle: '3D-Printed Electromechanical Chassis, Drive Motors & Lighting',
+        category: 'Robotics & Controls',
+        featured: false,
+        schematic: schematics.droid,
+        summary: 'Fabricated a multi-part 3D-printed R2-D2 scale model droid integrated with motorized drive wheels, microcontroller control, power distribution, and programmable status LED arrays.',
+        metrics: ['Multi-Part 3D Print', 'Motorized Drive System', 'Embedded LED Control'],
+        tools: ['3D Printing', 'Microcontrollers', 'DC Motors', 'Soldering', 'Wiring & Power Distribution'],
+        problem: 'Integrate mobility, power management, and expressive lighting inside a compact, multi-piece 3D-printed robotic enclosure.',
+        architecture: 'Assembled structural dome and leg subassemblies housing geared drive wheels, motor drivers, microcontroller logic, and multi-channel LED indicators.',
+        outcomes: [
+          'Executed clean internal wire routing and modular battery access for maintenance.',
+          'Combined mechanical 3D-printed tolerances with responsive motor and lighting actuation.'
+        ]
+      },
+      {
+        id: 'bttf-clock',
+        title: 'Back to the Future Time-Circuit Clock',
+        subtitle: 'Interactive Keypad-Driven Multi-Row Digital Time Display',
+        category: 'Electronics & Sensing',
+        featured: false,
+        schematic: schematics.timeclock,
+        summary: 'Built an interactive multi-display digital clock inspired by the DeLorean time circuits, featuring a matrix keypad interface that lets users program custom month, day, year, and time readouts.',
+        metrics: ['Matrix Keypad Input', 'Multi-Row LED Displays', 'Real-Time Clock Logic'],
+        tools: ['Arduino / Microcontroller', 'Matrix Keypad', '7-Segment / LED Displays', 'C++', 'Enclosure Fabrication'],
+        problem: 'Synchronize multiple segmented digital displays while supporting intuitive user date/time entry via a physical numeric keypad.',
+        architecture: 'Interfaced a 4x4 matrix keypad and multiplexed LED display modules to a microcontroller running real-time clock counters and input validation routines.',
+        outcomes: [
+          'Implemented smooth keypad scanning, state-machine date entry, and live timekeeping.',
+          'Housed electronics inside a custom-finished desktop enclosure.'
+        ]
+      },
+      {
+        id: 'cardboard-table',
+        title: 'Full-Scale Structural Cardboard Table',
+        subtitle: 'Geometry-Driven Load-Bearing Corrugated Structure',
+        category: 'Mechanical & CAD',
+        featured: false,
+        schematic: schematics.fab,
+        summary: 'Engineered and constructed a full-scale, load-bearing table fabricated entirely from corrugated cardboard using triangulated ribs, interlocking slots, and distributed load paths—with zero metal fasteners.',
+        metrics: ['100% Corrugated Cardboard', 'Fastener-Free Interlocking', 'High Strength-to-Weight'],
+        tools: ['Structural Mechanics', 'CAD Layout', 'Prototyping', 'Load Path Design'],
+        problem: 'Support substantial vertical and lateral tabletop loads using only low-density corrugated cardboard sheets.',
+        architecture: 'Designed an internal egg-crate/truss rib matrix with precision cross-lapped joints to prevent local buckling and distribute compressive stresses evenly.',
+        outcomes: [
+          'Demonstrated high structural stiffness and load capacity through geometry rather than material density.',
+          'Reinforced foundational statics, buckling prevention, and design-for-assembly concepts.'
+        ]
+      },
+      {
+        id: 'custom-pc',
+        title: 'Custom Engineering Workstation PC Build',
+        subtitle: 'Component Architecture, Thermal Management & Assembly',
+        category: 'Fabrication & Builds',
+        featured: false,
+        schematic: schematics.fab,
+        summary: 'Specified, assembled, and benchmarked a ground-up custom desktop workstation tailored for multi-part SOLIDWORKS modeling, MATLAB numerical simulations, and computer-vision workloads.',
+        metrics: ['CAD & Simulation Ready', 'Thermal Airflow Optimization', 'Full Hardware Integration'],
+    // Modal Logic & Multi-Media Gallery State
+    const modal = document.getElementById('project-modal');
+    let activeProject = null;
+    let activeMediaList = [];
+    let activeMediaIndex = 0;
+    let isMediaZoomed = false;
+
+    // Normalize project media from either `media` or `images`, falling back to the SVG schematic
+    function getProjectMediaItems(project) {
+      if (Array.isArray(project.media) && project.media.length > 0) {
+        return project.media.map((item, idx) => ({
+          type: item.type || 'image',
+          src: item.src || '',
+          poster: item.poster || '',
+          caption: item.caption || `${project.title} — Media ${idx + 1}`,
+          zoomable: Boolean(item.zoomable)
+        }));
+      }
+      if (Array.isArray(project.images) && project.images.length > 0) {
+        return project.images.map((item, idx) => ({
+          type: 'image',
+          src: item.src || '',
+          poster: '',
+          caption: item.caption || `${project.title} — Photo ${idx + 1}`,
+          zoomable: Boolean(item.zoomable)
+        }));
+      }
+      return [
+        {
+          type: 'schematic',
+          src: '',
+          poster: '',
+          caption: `${project.title} — Engineering schematic overview`,
+          zoomable: false
+        }
+      ];
+    }
+
+    function setPlaybackRate(rate) {
+      const videoEl = document.getElementById('modal-video-player');
+      if (videoEl) {
+        videoEl.playbackRate = rate;
+        showToast(`Playback speed set to ${rate}x`);
+      }
+    }
+
+    function togglePlayPause() {
+      const videoEl = document.getElementById('modal-video-player');
+      if (!videoEl) return;
+      if (videoEl.paused) {
+        videoEl.play().catch(() => {});
+      } else {
+        videoEl.pause();
+      }
+    }
+
+    function toggleLoopVideo() {
+      const videoEl = document.getElementById('modal-video-player');
+      if (!videoEl) return;
+      videoEl.loop = !videoEl.loop;
+      showToast(videoEl.loop ? 'Video loop enabled' : 'Video loop disabled');
+    }
+
+    function toggleMediaZoom() {
+      const currentItem = activeMediaList[activeMediaIndex];
+      if (!currentItem || currentItem.type !== 'image') return;
+      isMediaZoomed = !isMediaZoomed;
+      renderActiveMediaSlide();
+    }
+
+    function renderActiveMediaSlide() {
+      const stage = document.getElementById('modal-schematic');
+      const captionEl = document.getElementById('media-caption');
+      const counterEl = document.getElementById('media-counter');
+      const zoomBtn = document.getElementById('toggle-zoom-btn');
+      const zoomLabel = document.getElementById('zoom-label');
+      const navControls = document.getElementById('media-nav-controls');
+
+      if (!activeProject || activeMediaList.length === 0) return;
+
+      const item = activeMediaList[activeMediaIndex];
+      counterEl.textContent = `${activeMediaIndex + 1} / ${activeMediaList.length}`;
+      captionEl.textContent = item.caption;
+
+      if (activeMediaList.length > 1) {
+        navControls.classList.remove('hidden');
+        navControls.classList.add('flex');
+      } else {
+        navControls.classList.add('hidden');
+        navControls.classList.remove('flex');
+      }
+
+      if (item.type === 'image') {
+        zoomBtn.classList.remove('hidden');
+        zoomBtn.classList.add('inline-flex', 'items-center');
+        zoomLabel.textContent = isMediaZoomed ? 'Reset Zoom' : 'Inspect Zoom';
+
+        const scaleClass = isMediaZoomed
+          ? 'scale-150 cursor-zoom-out'
+          : 'scale-100 cursor-zoom-in';
+
+        stage.innerHTML = `
+          <div class="w-full h-full flex items-center justify-center overflow-auto rounded-xl bg-slate-900/90 p-2">
+            <img
+              src="${item.src}"
+              alt="${item.caption}"
+              onclick="toggleMediaZoom()"
+              onerror="this.parentElement.innerHTML='<div class=\\'text-center p-6 text-slate-300 text-xs font-mono space-y-2\\'><i class=\\'fa-solid fa-image text-amber-400 text-2xl\\'></i><p class=\\'font-semibold text-white\\'>Place &ldquo;${item.src}&rdquo; next to index.html</p><p class=\\'text-slate-400\\'>Showing schematic fallback until image file is added.</p><div class=\\'pt-2\\'>${activeProject.schematic}</div></div>'"
+              class="max-h-96 w-auto max-w-full object-contain rounded-lg transition-transform duration-300 ${scaleClass}"
+            />
+          </div>
+        `;
+      } else if (item.type === 'video') {
+        isMediaZoomed = false;
+        zoomBtn.classList.add('hidden');
+        zoomBtn.classList.remove('inline-flex', 'items-center');
+
+        const posterAttr = item.poster ? `poster="${item.poster}"` : '';
+        stage.innerHTML = `
+          <div class="w-full space-y-2.5">
+            <video
+              id="modal-video-player"
+              src="${item.src}"
+              ${posterAttr}
+              controls
+              playsinline
+              preload="metadata"
+              class="w-full max-h-96 rounded-xl bg-black border border-slate-800 mx-auto"
+            >
+              Your browser does not support embedded HTML5 video.
+            </video>
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] font-mono text-slate-300">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="togglePlayPause()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">
+                  Play / Pause
+                </button>
+                <button type="button" onclick="toggleLoopVideo()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">
+                  Loop Toggle
+                </button>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="text-slate-400 mr-1">Speed:</span>
+                <button type="button" onclick="setPlaybackRate(0.5)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">0.5x</button>
+                <button type="button" onclick="setPlaybackRate(1)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">1x</button>
+                <button type="button" onclick="setPlaybackRate(1.5)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">1.5x</button>
+                <button type="button" onclick="setPlaybackRate(2)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">2x</button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        isMediaZoomed = false;
+        zoomBtn.classList.add('hidden');
+        zoomBtn.classList.remove('inline-flex', 'items-center');
+        stage.innerHTML = activeProject.schematic;
+      }
+
+      renderMediaThumbnails();
+    }
+
+    function renderMediaThumbnails() {
+      const thumbContainer = document.getElementById('media-thumbnails');
+      if (!activeProject || activeMediaList.length <= 1) {
+        thumbContainer.innerHTML = '';
+        return;
+      }
+
+      thumbContainer.innerHTML = activeMediaList.map((item, idx) => {
+        const isActive = idx === activeMediaIndex;
+        const activeClasses = isActive
+          ? 'border-amber-500 ring-2 ring-amber-400/40 bg-slate-900 text-white'
+          : 'border-slate-300 bg-slate-100 text-slate-700 hover:border-slate-500';
+
+        const iconHtml = item.type === 'video'
+          ? '<i class="fa-solid fa-circle-play text-amber-500 mr-1.5"></i>'
+          : '<i class="fa-solid fa-drafting-compass text-sky-600 mr-1.5"></i>';
+
+        const labelText = item.type === 'video'
+          ? `Motion Study Video (${idx + 1})`
+          : `Exploded Drawing (${idx + 1})`;
+
+        return `
+          <button
+            type="button"
+            onclick="selectMedia(${idx})"
+            class="px-3 py-2 rounded-xl border text-xs font-mono font-semibold flex items-center transition-all ${activeClasses}"
+          >
+            ${iconHtml}
+            <span>${labelText}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectMedia(index) {
+      if (!activeMediaList.length) return;
+      activeMediaIndex = (index + activeMediaList.length) % activeMediaList.length;
+      isMediaZoomed = false;
+      renderActiveMediaSlide();
+    }
+
+    function stepMedia(delta) {
+      selectMedia(activeMediaIndex + delta);
+    }
+
+    function openModal(projectId) {
+      const project = projectsData.find(p => p.id === projectId);
+      if (!project) return;
+
+      activeProject = project;
+      activeMediaList = getProjectMediaItems(project);
+      activeMediaIndex = 0;
+      isMediaZoomed = false;
+
+      document.getElementById('modal-category').textContent = project.category;
+      const featuredBadge = document.getElementById('modal-featured-badge');
+      if (project.featured) {
+        featuredBadge.classList.remove('hidden');
+      } else {
+        featuredBadge.classList.add('hidden');
+      }
+
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-subtitle').textContent = project.subtitle;
+      renderActiveMediaSlide();
+      document.getElementById('modal-problem').textContent = project.problem;
+      document.getElementById('modal-architecture').textContent = project.architecture;
+
+      document.getElementById('modal-outcomes').innerHTML = project.outcomes
+        .map(item => `<li>${item}</li>`)
+        .join('');
+
+      document.getElementById('modal-tools').innerHTML = project.tools
+        .map(tool => `<span class="px-3 py-1 rounded-lg bg-slate-900 text-amber-300 font-mono text-xs">${tool}</span>`)
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const videoEl = document.getElementById('modal-video-player');
+      if (videoEl) {
+        videoEl.pause();
+      }
+      isMediaZoomed = false;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Reliable Clipboard Copy using execCommand fallback + Toast
+    let toastTimeout;
+    function copyText(text, message) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(message || 'Copied to clipboard!');
+      } catch (err) {
+        showToast('Unable to copy automatically.');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2800);
+    }
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFeaturedProjects();
+      renderProjects();
+    });
+  </script>
+</body>
+</html>
