@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
   <title>Hunter Hall | Mechanical Engineering &amp; Mathematics Portfolio</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -220,7 +222,7 @@
       </div>
 
       <!-- Quick Highlights Strip -->
-      <div class="mt-12 pt-8 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div class="mt-12 pt-8 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
           <div class="font-mono text-sky-400 font-bold text-lg">16+ Builds</div>
           <div class="text-xs text-slate-400 mt-0.5">CAD, Controls &amp; Circuits</div>
@@ -316,10 +318,10 @@
             Core multidisciplinary builds highlighted on my engineering resume—spanning industrial power transmission, precision CAD kinematics, flight stabilization, and computer vision.
           </p>
         </div>
-          <a href="#projects" class="inline-flex items-center gap-2 text-xs font-mono text-amber-400 hover:text-amber-300 transition-colors">
-            <span>JUMP TO ALL 16+ PROJECTS</span>
-            <i class="fa-solid fa-arrow-down"></i>
-          </a>
+        <a href="#projects" class="inline-flex items-center gap-2 text-xs font-mono text-amber-400 hover:text-amber-300 transition-colors">
+          <span>JUMP TO ALL 16+ PROJECTS</span>
+          <i class="fa-solid fa-arrow-down"></i>
+        </a>
       </div>
 
       <!-- 4 Featured Cards Grid -->
@@ -329,15 +331,15 @@
     </div>
   </section>
 
-  <!-- Full Interactive Filterable Project Archive (All 16 Projects) -->
-  <section id="projects" class="py-18 py-16 bg-slate-50 blueprint-grid-light border-b border-slate-200">
+  <!-- Full Interactive Filterable Project Archive (All 16+ Projects) -->
+  <section id="projects" class="py-16 bg-slate-50 blueprint-grid-light border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
           <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600">03 // Complete Engineering Archive</span>
           <h2 class="text-3xl font-bold text-slate-900 mt-2 tracking-tight">All 16+ Engineering &amp; Fabrication Projects</h2>
           <p class="text-slate-600 text-sm mt-1">
-            Filter by engineering discipline or search by tool/keyword. Click any project card for full technical architecture and outcomes.
+            Filter by engineering discipline or search by tool/keyword. Click any project card for full technical architecture, photos, and videos.
           </p>
         </div>
 
@@ -354,16 +356,16 @@
           All Projects (16+)
         </button>
         <button data-filter="Mechanical & CAD" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-slate-900 transition-all">
-          <i class="fa-solid fa-gears mr-1.5 text-amber-600"></i>Mechanical &amp; CAD (4)
+          <i class="fa-solid fa-gears mr-1.5 text-amber-600"></i>Mechanical &amp; CAD
         </button>
         <button data-filter="Robotics & Controls" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-slate-900 transition-all">
-          <i class="fa-solid fa-robot mr-1.5 text-sky-600"></i>Robotics &amp; Controls (4)
+          <i class="fa-solid fa-robot mr-1.5 text-sky-600"></i>Robotics &amp; Controls
         </button>
         <button data-filter="Electronics & Sensing" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-slate-900 transition-all">
-          <i class="fa-solid fa-bolt mr-1.5 text-emerald-600"></i>Electronics &amp; Sensing (5)
+          <i class="fa-solid fa-bolt mr-1.5 text-emerald-600"></i>Electronics &amp; Sensing
         </button>
         <button data-filter="Fabrication & Builds" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-slate-900 transition-all">
-          <i class="fa-solid fa-hammer mr-1.5 text-purple-600"></i>Fabrication &amp; Builds (3)
+          <i class="fa-solid fa-hammer mr-1.5 text-purple-600"></i>Fabrication &amp; Builds
         </button>
       </div>
 
@@ -648,7 +650,7 @@
 
         <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>&copy; 2026 Hunter Hall &bull; Mechanical Engineering &amp; Mathematics &bull; Wake Forest University</p>
-          <p class="font-mono">NC &bull; US Citizen</p>
+          <p class="font-mono">NC &bull; US Citizen &bull; No-Index Privacy Enabled</p>
         </div>
       </div>
     </div>
@@ -763,7 +765,7 @@
     </div>
   </div>
 
-  <!-- Application Logic & All 16 Projects Database -->
+  <!-- Application Logic & All 16+ Projects Database -->
   <script>
     // Custom crisp SVG technical schematics tailored to each engineering project
     const schematics = {
@@ -931,6 +933,7 @@
           {
             type: 'image',
             src: 'exploded-drawing.jpg',
+            label: 'Exploded Drawing',
             caption: 'Exploded-view engineering drawing ("Analog Clock — Final Project Complete", Scale 1:7, Sheet 1 of 1) with 20-item BOM callouts, brass spur gears, pin shafts, dial face, and Section B-B cross-section.',
             zoomable: true
           },
@@ -938,13 +941,8 @@
             type: 'video',
             src: 'clock-motion-study.mp4',
             poster: 'exploded-drawing.jpg',
+            label: 'Motion Study Video',
             caption: '32-second SOLIDWORKS motion study animation showing the exploded assembly sequence, reassembly into the housing, real-time hand movement, and accelerated multi-hand sweep verification.'
-          }
-        ],
-        images: [
-          {
-            src: 'exploded-drawing.jpg',
-            caption: 'Exploded-view engineering drawing with 20-item BOM and Section B-B cross-section'
           }
         ],
         summary: 'Modeled a complete full-scale mechanical clock assembly in SOLIDWORKS featuring concentric nested hand sleeves, a 20-item BOM with brass spur gears and pin shafts, and a compound gear train verified via exploded and accelerated motion studies.',
@@ -965,6 +963,33 @@
         category: 'Robotics & Controls',
         featured: true,
         schematic: schematics.tvc,
+        media: [
+          {
+            type: 'image',
+            src: 'fulltvc.jpg',
+            label: 'Full Rocket & TVC',
+            caption: 'Completed 3D-printed rocket airframe assembly (pink nose cone, white/orange body tube, and lower servo/gimbal nozzle mount) on the workbench.'
+          },
+          {
+            type: 'image',
+            src: 'tvcgimal.jpg',
+            label: 'Gimbal System',
+            caption: 'Close-up of the 3D-printed dual-axis TVC gimbal rings and motor mount bracket.'
+          },
+          {
+            type: 'image',
+            src: 'tvcinternals.jpg',
+            label: 'Internal Circuitry',
+            caption: 'Internal electronics bay inside the orange 3D-printed body tube showing IMU sensor breakout, wiring harness, and internal components.'
+          },
+          {
+            type: 'video',
+            src: 'img_4362.mov',
+            poster: 'fulltvc.jpg',
+            label: 'Active TVC Flight Video',
+            caption: 'Flight test video demonstrating liftoff and vertical ascent stabilization using active Thrust Vector Control.'
+          }
+        ],
         summary: 'Designed, 3D-printed, and assembled a rocket airframe and dual-axis gimbal mount actuated by metal-gear servos, integrated with an Arduino/ESP32 flight controller, IMU, and barometric altimeter for real-time attitude stabilization.',
         metrics: ['2-Axis Pitch/Yaw Gimbal', 'IMU + Barometer Fusion', 'Custom 3D-Printed Airframe'],
         tools: ['Arduino', 'ESP32', 'Arduino IDE', '3D Printing', 'IMU Sensor', 'Barometric Altimeter', 'Metal-Gear Servos'],
@@ -1157,6 +1182,187 @@
         schematic: schematics.fab,
         summary: 'Specified, assembled, and benchmarked a ground-up custom desktop workstation tailored for multi-part SOLIDWORKS modeling, MATLAB numerical simulations, and computer-vision workloads.',
         metrics: ['CAD & Simulation Ready', 'Thermal Airflow Optimization', 'Full Hardware Integration'],
+        tools: ['PC Hardware Architecture', 'Thermal Management', 'Cable Routing', 'System Benchmarking'],
+        problem: 'Build a quiet, high-throughput workstation capable of handling sustained CPU/GPU compute loads during CAD assemblies and numerical simulations without thermal throttling.',
+        architecture: 'Balanced processor, memory, storage, and cooling components with positive-pressure front-to-back airflow routing and clean cable management.',
+        outcomes: [
+          'Verified stable thermals and smooth viewport/simulation performance under heavy engineering workloads.',
+          'Completed full hardware assembly, BIOS/driver configuration, and stress testing.'
+        ]
+      },
+      {
+        id: '3d-lightsabers',
+        title: 'Custom 3D-Printed Prop Assemblies & Electronics',
+        subtitle: 'Modular Multi-Part Fabrication, Tolerances & Internal Mounting',
+        category: 'Fabrication & Builds',
+        featured: false,
+        schematic: schematics.fab,
+        summary: 'Designed and fabricated multi-piece 3D-printed prop assemblies with threaded/interlocking joints, surface finishing, and internal hardware mounts.',
+        metrics: ['Multi-Part Tolerance Fit', 'Surface Finishing', 'Modular Subassemblies'],
+        tools: ['3D Printing', 'CAD Modeling', 'Fit & Tolerance Design', 'Surface Finishing'],
+        problem: 'Produce rigid, well-aligned multi-part cylindrical/structural builds that assemble cleanly without visible seams or loose joints.',
+        architecture: 'Segmented long parts into indexed subassemblies with alignment features, slip/press-fit tolerances, and post-processing finishes.',
+        outcomes: [
+          'Achieved clean seam alignment and repeatable assembly across multiple multi-part builds.',
+          'Applied practical DFM and layer-orientation choices to strengthen high-stress zones.'
+        ]
+      },
+      {
+        id: 'woodworked-birdhouse',
+        title: 'Woodworked Birdhouse & Joinery Build',
+        subtitle: 'Precision Woodworking, Weather-Resistant Assembly & Craftsmanship',
+        category: 'Fabrication & Builds',
+        featured: false,
+        schematic: schematics.fab,
+        summary: 'Planned, cut, joined, and finished a custom woodworked birdhouse emphasizing square joinery, overhang protection, and clean access for maintenance.',
+        metrics: ['Square Joinery & Cuts', 'Weather Overhang Design', 'Clean Access & Finish'],
+        tools: ['Woodworking', 'Shop Machinery', 'Layout & Joinery', 'Finishing'],
+        problem: 'Construct a durable, well-proportioned wooden enclosure with tight joints and functional weather protection.',
+        architecture: 'Measured and cut stock to dimension, assembled wall and roof panels with pitched overhang protection, and applied protective finishing.',
+        outcomes: [
+          'Demonstrated accurate layout, square cutting, and hands-on shop craftsmanship.',
+          'Balanced structural durability with clean aesthetic detailing.'
+        ]
+      }
+    ];
+
+    // Filtering & Search State
+    let currentCategory = 'All';
+    let currentSearch = '';
+
+    function createProjectCard(project, isFeaturedCard = false) {
+      const hasMedia = Array.isArray(project.media) && project.media.length > 0;
+      const mediaBadge = hasMedia
+        ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-400/30"><i class="fa-solid fa-photo-film mr-1"></i>${project.media.length} Media</span>`
+        : '';
+
+      const cardClasses = isFeaturedCard
+        ? 'bg-slate-950/90 border border-slate-800 hover:border-amber-400/70 text-white rounded-2xl p-6 flex flex-col justify-between shadow-xl transition-all group cursor-pointer'
+        : 'bg-white border border-slate-200 hover:border-amber-500 text-slate-900 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all group cursor-pointer';
+
+      const subTextClass = isFeaturedCard ? 'text-slate-400' : 'text-slate-600';
+      const metricClass = isFeaturedCard
+        ? 'px-2.5 py-1 rounded-md bg-slate-900 text-amber-300 border border-slate-800 font-mono text-[11px]'
+        : 'px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-mono text-[11px]';
+
+      const toolClass = isFeaturedCard
+        ? 'px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800 font-mono text-[11px]'
+        : 'px-2 py-0.5 rounded bg-slate-50 text-slate-600 border border-slate-200 font-mono text-[11px]';
+
+      return `
+        <article onclick="openModal('${project.id}')" class="${cardClasses}">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold ${isFeaturedCard ? 'bg-sky-500/15 text-sky-300 border border-sky-400/30' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                  ${project.category}
+                </span>
+                ${mediaBadge}
+              </div>
+              <span class="text-xs font-mono ${isFeaturedCard ? 'text-amber-400' : 'text-amber-600'} group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
+                <span>Details</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </span>
+            </div>
+
+            <h3 class="text-lg font-bold leading-snug group-hover:text-amber-500 transition-colors">
+              ${project.title}
+            </h3>
+            <p class="text-xs font-medium ${isFeaturedCard ? 'text-sky-300/90' : 'text-sky-700'} mt-0.5">
+              ${project.subtitle}
+            </p>
+
+            <p class="text-sm ${subTextClass} mt-3 leading-relaxed">
+              ${project.summary}
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              ${project.metrics.map(m => `<span class="${metricClass}">${m}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="pt-4 mt-5 border-t ${isFeaturedCard ? 'border-slate-800/90' : 'border-slate-100'} flex flex-wrap gap-1.5">
+            ${project.tools.slice(0, 4).map(t => `<span class="${toolClass}">${t}</span>`).join('')}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeaturedProjects() {
+      const grid = document.getElementById('featured-grid');
+      const featured = projectsData.filter(p => p.featured);
+      grid.innerHTML = featured.map(p => createProjectCard(p, true)).join('');
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const noResults = document.getElementById('no-results');
+      const term = currentSearch.trim().toLowerCase();
+
+      const filtered = projectsData.filter(project => {
+        const matchesCategory = currentCategory === 'All' || project.category === currentCategory;
+        if (!matchesCategory) return false;
+        if (!term) return true;
+
+        const haystack = [
+          project.title,
+          project.subtitle,
+          project.category,
+          project.summary,
+          ...(project.metrics || []),
+          ...(project.tools || [])
+        ].join(' ').toLowerCase();
+
+        return haystack.includes(term);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+      } else {
+        noResults.classList.add('hidden');
+        grid.innerHTML = filtered.map(p => createProjectCard(p, false)).join('');
+      }
+    }
+
+    function resetFilters() {
+      currentCategory = 'All';
+      currentSearch = '';
+      const searchInput = document.getElementById('project-search');
+      if (searchInput) searchInput.value = '';
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isAll = btn.getAttribute('data-filter') === 'All';
+        btn.classList.toggle('active', isAll);
+        if (isAll) {
+          btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white shadow-sm transition-all';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-slate-900 transition-all';
+        }
+      });
+
+      renderProjects();
+    }
+
+    // Filter Buttons & Search Input Listeners
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCategory = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active');
+          b.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:border-slate-900 transition-all';
+        });
+        btn.classList.add('active');
+        btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white shadow-sm transition-all';
+        renderProjects();
+      });
+    });
+
+    document.getElementById('project-search').addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      renderProjects();
+    });
+
     // Modal Logic & Multi-Media Gallery State
     const modal = document.getElementById('project-modal');
     let activeProject = null;
@@ -1164,24 +1370,15 @@
     let activeMediaIndex = 0;
     let isMediaZoomed = false;
 
-    // Normalize project media from either `media` or `images`, falling back to the SVG schematic
     function getProjectMediaItems(project) {
       if (Array.isArray(project.media) && project.media.length > 0) {
         return project.media.map((item, idx) => ({
           type: item.type || 'image',
           src: item.src || '',
           poster: item.poster || '',
+          label: item.label || `Media ${idx + 1}`,
           caption: item.caption || `${project.title} — Media ${idx + 1}`,
-          zoomable: Boolean(item.zoomable)
-        }));
-      }
-      if (Array.isArray(project.images) && project.images.length > 0) {
-        return project.images.map((item, idx) => ({
-          type: 'image',
-          src: item.src || '',
-          poster: '',
-          caption: item.caption || `${project.title} — Photo ${idx + 1}`,
-          zoomable: Boolean(item.zoomable)
+          zoomable: item.type === 'image' ? (item.zoomable !== false) : false
         }));
       }
       return [
@@ -1189,6 +1386,7 @@
           type: 'schematic',
           src: '',
           poster: '',
+          label: 'Schematic',
           caption: `${project.title} — Engineering schematic overview`,
           zoomable: false
         }
@@ -1332,11 +1530,7 @@
 
         const iconHtml = item.type === 'video'
           ? '<i class="fa-solid fa-circle-play text-amber-500 mr-1.5"></i>'
-          : '<i class="fa-solid fa-drafting-compass text-sky-600 mr-1.5"></i>';
-
-        const labelText = item.type === 'video'
-          ? `Motion Study Video (${idx + 1})`
-          : `Exploded Drawing (${idx + 1})`;
+          : '<i class="fa-solid fa-image text-sky-600 mr-1.5"></i>';
 
         return `
           <button
@@ -1345,7 +1539,7 @@
             class="px-3 py-2 rounded-xl border text-xs font-mono font-semibold flex items-center transition-all ${activeClasses}"
           >
             ${iconHtml}
-            <span>${labelText}</span>
+            <span>${item.label}</span>
           </button>
         `;
       }).join('');
