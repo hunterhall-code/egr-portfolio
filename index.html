@@ -770,7 +770,7 @@
     // Custom crisp SVG technical schematics tailored to each engineering project
     const schematics = {
       shredder: `
-        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="16" y="24" width="66" height="82" rx="6" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
           <line x1="26" y1="38" x2="72" y2="38" stroke="#38bdf8" stroke-width="1.5"/>
           <line x1="26" y1="50" x2="72" y2="50" stroke="#38bdf8" stroke-width="1.5"/>
@@ -787,7 +787,7 @@
           <text x="268" y="99" fill="#10b981" font-family="monospace" font-size="8" text-anchor="middle">SAFETY GUARD</text>
         </svg>`,
       clock: `
-        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="95" cy="65" r="48" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
           <circle cx="95" cy="65" r="41" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>
           <line x1="95" y1="65" x2="95" y2="32" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
@@ -801,7 +801,7 @@
           <text x="225" y="121" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">12:1 &amp; 60:1 GEAR TRAIN</text>
         </svg>`,
       tvc: `
-        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
           <polygon points="160,12 142,42 178,42" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
           <rect x="142" y="42" width="36" height="46" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
           <polygon points="142,72 124,90 142,88" stroke="#f59e0b" stroke-width="2" fill="#1e293b"/>
@@ -814,7 +814,7 @@
           <text x="218" y="68" fill="#10b981" font-family="monospace" font-size="9">IMU + BARO</text>
         </svg>`,
       turret: `
-        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="34" y="88" width="64" height="22" rx="4" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
           <rect x="52" y="56" width="28" height="32" rx="4" stroke="#f59e0b" stroke-width="2" fill="#1e293b"/>
           <rect x="44" y="34" width="44" height="22" rx="4" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
@@ -826,7 +826,7 @@
           <text x="248" y="82" fill="#10b981" font-family="monospace" font-size="9" text-anchor="middle">OPENCV LOCK</text>
         </svg>`,
       beam: `
-        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
           <polygon points="56,82 44,104 68,104" stroke="#94a3b8" stroke-width="2" fill="#1e293b"/>
           <polygon points="264,82 252,104 276,104" stroke="#94a3b8" stroke-width="2" fill="#1e293b"/>
           <path d="M40 66 Q160 88 280 66 L280 80 Q160 102 40 80 Z" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
@@ -837,7 +837,7 @@
           <text x="160" y="118" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">REINFORCED COMPOSITE CORE</text>
         </svg>`,
       pid: `
-        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
           <line x1="24" y1="98" x2="296" y2="98" stroke="#f59e0b" stroke-width="3"/>
           <path d="M24 84 Q80 112 135 95 T245 98 L296 98" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/>
           <rect x="118" y="34" width="68" height="40" rx="6" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
@@ -847,14 +847,14 @@
           <text x="160" y="118" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">CLOSED-LOOP TRAJECTORY CONVERGENCE</text>
         </svg>`,
       ekg: `
-        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="18" y="20" width="284" height="90" rx="8" stroke="#334155" stroke-width="2" fill="#0f172a"/>
           <path d="M26 72 L78 72 L88 62 L98 72 L112 72 L120 84 L132 30 L144 96 L154 72 L174 72 L188 56 L202 72 L294 72" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
           <text x="255" y="36" fill="#10b981" font-family="monospace" font-size="9">QRS COMPLEX</text>
           <text x="64" y="36" fill="#38bdf8" font-family="monospace" font-size="9">IC OP-AMP FILTER</text>
         </svg>`,
       hv: `
-        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="86" y="96" width="68" height="16" rx="3" stroke="#94a3b8" stroke-width="2" fill="#1e293b"/>
           <rect x="108" y="42" width="24" height="54" stroke="#f59e0b" stroke-width="2" fill="#0f172a"/>
           <ellipse cx="120" cy="36" rx="28" ry="11" stroke="#38bdf8" stroke-width="2.5" fill="#1e293b"/>
@@ -864,7 +864,7 @@
           <text x="222" y="74" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">WIRELESS E-FIELD</text>
         </svg>`,
       alarm: `
-        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="34" y="46" width="44" height="36" rx="4" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
           <line x1="78" y1="64" x2="242" y2="64" stroke="#ef4444" stroke-width="2" stroke-dasharray="8 4"/>
           <rect x="242" y="46" width="44" height="36" rx="4" stroke="#10b981" stroke-width="2" fill="#0f172a"/>
@@ -873,7 +873,7 @@
           <text x="264" y="98" fill="#10b981" font-family="monospace" font-size="9" text-anchor="middle">SENSOR RX</text>
         </svg>`,
       droid: `
-        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M126 52 A34 34 0 0 1 194 52 Z" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
           <circle cx="160" cy="36" r="6" fill="#ef4444"/>
           <rect x="126" y="54" width="68" height="44" rx="4" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
@@ -882,7 +882,7 @@
           <text x="160" y="122" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">3D-PRINTED CHASSIS + DRIVE + LEDS</text>
         </svg>`,
       timeclock: `
-        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="30" y="24" width="174" height="82" rx="6" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
           <rect x="42" y="34" width="150" height="18" rx="3" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
           <text x="117" y="46" fill="#ef4444" font-family="monospace" font-size="9" text-anchor="middle">OCT 26 1985 01:21</text>
@@ -894,7 +894,7 @@
           <text x="255" y="68" fill="#f59e0b" font-family="monospace" font-size="10" text-anchor="middle">KEYPAD</text>
         </svg>`,
       fab: `
-        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 130" class="w-full h-full max-w-md mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
           <polygon points="160,22 232,54 160,86 88,54" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
           <polygon points="88,54 160,86 160,112 88,80" stroke="#f59e0b" stroke-width="2" fill="#1e293b"/>
           <polygon points="232,54 160,86 160,112 232,80" stroke="#10b981" stroke-width="2" fill="#0f172a"/>
@@ -902,7 +902,7 @@
         </svg>`
     };
 
-    // Full 16-Project Dataset
+    // Full 16+ Project Dataset
     const projectsData = [
       {
         id: 'plastics-shredder',
@@ -1008,13 +1008,28 @@
         category: 'Robotics & Controls',
         featured: true,
         schematic: schematics.turret,
+        media: [
+          {
+            type: 'image',
+            src: 'facetracking.jpg',
+            label: 'Face Tracking Lock',
+            caption: 'Live OpenCV face-tracking feed showing target detection/lock bounding box alongside the camera/controller hardware setup.'
+          },
+          {
+            type: 'video',
+            src: 'video_1.mov',
+            poster: 'facetracking.jpg',
+            label: 'Yellow Box Tracking Video (trackervid)',
+            caption: 'Demonstration video of the pan-tilt CV system tracking a yellow box with a red laser indicator and OpenCV vision stream.'
+          }
+        ],
         summary: 'Built a dual-axis pan-tilt tracking system integrating an ESP32-CAM, Arduino microcontroller, servos, and targeting laser with an OpenCV vision pipeline to detect and track colors, shapes, and specific faces in real time.',
         metrics: ['Color, Shape & Face Lock', 'OpenCV + Serial Pipeline', 'Dual-Axis Servo Actuation'],
         tools: ['ESP32-CAM', 'OpenCV', 'Python', 'Arduino IDE', 'Serial Communication', 'Servos', '3D Printing'],
         problem: 'Develop an automated optical tracking platform capable of identifying specific visual targets and smoothly centering a physical laser pointer onto moving objects.',
         architecture: 'Streamed live video frames from an ESP32-CAM into a Python/OpenCV processing pipeline for color thresholding, contour shape detection, and facial recognition, transmitting pixel-error coordinates over serial to an Arduino servo controller.',
         outcomes: [
-          'Implemented multi-mode tracking supporting HSV color isolation, geometric shape recognition, and Haar/facial detection.',
+          'Implemented multi-mode tracking supporting HSV color isolation (including yellow target objects), geometric shape recognition, and facial detection.',
           'Tuned proportional pan-tilt servo step responses to eliminate overshoot and maintain smooth lock on moving targets.',
           'Designed custom 3D-printed brackets aligning the camera optical axis with the targeting laser.'
         ]
@@ -1061,13 +1076,33 @@
         category: 'Electronics & Sensing',
         featured: false,
         schematic: schematics.ekg,
-        summary: 'Constructed a working analog electrocardiogram circuit using instrumentation and operational amplifier ICs to amplify millivolt cardiac biopotentials, reject 60 Hz noise, and display live QRS waveforms.',
-        metrics: ['Live QRS Waveform Capture', 'High-CMRR Amplification', 'Analog Bandpass Filtering'],
-        tools: ['Analog ICs (Op-Amps / In-Amps)', 'Breadboarding', 'Oscilloscope', 'Signal Filtering', 'Circuit Analysis'],
+        media: [
+          {
+            type: 'image',
+            src: 'ekg_fft_graph.jpg',
+            label: 'ECG & FFT Spectrum',
+            caption: 'Captured ECG time-domain signal (top) and FFT frequency spectrum (bottom) identifying the heart rate peak in Hz and BPM.'
+          },
+          {
+            type: 'image',
+            src: 'ekggraph.jpg',
+            label: 'O-Scope Waveform Overlay',
+            caption: 'Raw benchtop oscilloscope capture with a standard heartbeat waveform overlay highlighting cardiac features.'
+          },
+          {
+            type: 'image',
+            src: 'ekgwiring.jpg',
+            label: 'Full Breadboard Circuit',
+            caption: 'Complete physical breadboard EKG circuit with analog ICs, passive filtering components, and oscilloscope probe connections.'
+          }
+        ],
+        summary: 'Constructed a working analog electrocardiogram circuit using instrumentation and operational amplifier ICs to amplify millivolt cardiac biopotentials, reject 60 Hz noise, and display live QRS waveforms with FFT heart-rate extraction.',
+        metrics: ['Live QRS & FFT BPM Readout', 'High-CMRR Amplification', 'Analog Bandpass Filtering'],
+        tools: ['Analog ICs (Op-Amps / In-Amps)', 'Breadboarding', 'Oscilloscope', 'FFT Analysis', 'Signal Filtering', 'Circuit Analysis'],
         problem: 'Extract a clean, readable human heart electrical signal (1–3 mV amplitude) buried inside ambient 60 Hz mains interference and muscle noise.',
-        architecture: 'Cascaded a high-common-mode-rejection differential amplifier stage with active bandpass filtering and gain stages powered by dual-rail supply, verified on a benchtop oscilloscope.',
+        architecture: 'Cascaded a high-common-mode-rejection differential amplifier stage with active bandpass filtering and gain stages powered by dual-rail supply, verified on a benchtop oscilloscope and analyzed via FFT.',
         outcomes: [
-          'Successfully captured real-time P-QRS-T cardiac complexes on an oscilloscope.',
+          'Captured real-time cardiac waveforms on an oscilloscope and extracted heart rate in BPM via FFT spectrum analysis.',
           'Applied analog filter design and impedance matching principles to suppress baseline drift and high-frequency noise.'
         ]
       },
@@ -1078,13 +1113,27 @@
         category: 'Electronics & Sensing',
         featured: false,
         schematic: schematics.hv,
-        summary: 'Wound and tuned a small-scale solid-state/spark-gap resonant Tesla coil capable of generating high-frequency electric fields that wirelessly illuminate nearby gas-discharge and incandescent bulbs.',
+        media: [
+          {
+            type: 'image',
+            src: 'teslaoff.jpg',
+            label: 'Coil & Drive Circuit',
+            caption: 'Secondary coil assembly and breadboard driver circuit prior to energization.'
+          },
+          {
+            type: 'image',
+            src: 'teslaon.jpg',
+            label: 'Wireless Bulb Illumination',
+            caption: 'Energized Tesla coil wirelessly lighting a fluorescent/gas-discharge bulb held near the resonant high-frequency field.'
+          }
+        ],
+        summary: 'Wound and tuned a small-scale resonant Tesla coil capable of generating high-frequency electric fields that wirelessly illuminate nearby gas-discharge bulbs.',
         metrics: ['Wireless Bulb Illumination', 'LC Resonant Tuning', 'High-Voltage Safety'],
         tools: ['Electromagnetics', 'Resonant Circuits', 'Coil Winding', 'Soldering', 'High-Voltage Testing'],
         problem: 'Demonstrate inductive and capacitive resonant energy transfer across an air gap without physical conductors.',
-        architecture: 'Matched primary tank circuit capacitance and inductance to the secondary air-core coil natural resonant frequency with a spherical/toroidal top load.',
+        architecture: 'Matched primary tank circuit capacitance and inductance to the secondary air-core coil natural resonant frequency.',
         outcomes: [
-          'Achieved strong near-field electric field coupling capable of lighting handheld bulbs wirelessly.',
+          'Achieved strong near-field electric field coupling capable of lighting a bulb wirelessly.',
           'Gained hands-on insight into magnetic coupling coefficients, Q-factor, and high-voltage insulation.'
         ]
       },
@@ -1095,6 +1144,14 @@
         category: 'Electronics & Sensing',
         featured: false,
         schematic: schematics.hv,
+        media: [
+          {
+            type: 'image',
+            src: 'vandegraff.jpg',
+            label: 'Van de Graaff Build',
+            caption: 'Completed small-scale Van de Graaff electrostatic generator featuring a metallic charge dome, insulating column, power switch, and battery pack.'
+          }
+        ],
         summary: 'Fabricated a functional belt-driven Van de Graaff electrostatic generator utilizing triboelectric charge transfer and corona discharge combs to accumulate high static potential on an isolated dome.',
         metrics: ['Electrostatic Charge Separation', 'Motorized Belt Drive', 'Corona Comb Assembly'],
         tools: ['Electrostatics', 'Mechanical Assembly', 'DC Motor Drive', 'Fabrication'],
@@ -1146,6 +1203,21 @@
         category: 'Electronics & Sensing',
         featured: false,
         schematic: schematics.timeclock,
+        media: [
+          {
+            type: 'image',
+            src: 'backtothefuture.jpg',
+            label: 'Time-Circuit Hardware',
+            caption: 'Breadboard prototype wiring the matrix keypad, microcontroller, and multi-display date, year, and time readouts.'
+          },
+          {
+            type: 'video',
+            src: 'video_1.mov',
+            poster: 'backtothefuture.jpg',
+            label: 'Keypad Input Video (btfvid)',
+            caption: 'Demonstration video showing keypad entry updating the date, year, and time displays live.'
+          }
+        ],
         summary: 'Built an interactive multi-display digital clock inspired by the DeLorean time circuits, featuring a matrix keypad interface that lets users program custom month, day, year, and time readouts.',
         metrics: ['Matrix Keypad Input', 'Multi-Row LED Displays', 'Real-Time Clock Logic'],
         tools: ['Arduino / Microcontroller', 'Matrix Keypad', '7-Segment / LED Displays', 'C++', 'Enclosure Fabrication'],
@@ -1153,7 +1225,7 @@
         architecture: 'Interfaced a 4x4 matrix keypad and multiplexed LED display modules to a microcontroller running real-time clock counters and input validation routines.',
         outcomes: [
           'Implemented smooth keypad scanning, state-machine date entry, and live timekeeping.',
-          'Housed electronics inside a custom-finished desktop enclosure.'
+          'Verified interactive date, year, and time updates across all displays via keypad input.'
         ]
       },
       {
@@ -1163,6 +1235,14 @@
         category: 'Mechanical & CAD',
         featured: false,
         schematic: schematics.fab,
+        media: [
+          {
+            type: 'image',
+            src: 'table.jpg',
+            label: 'Full-Scale Cardboard Table',
+            caption: 'Completed full-scale corrugated cardboard table supporting a laptop, backpack, and drink in load testing.'
+          }
+        ],
         summary: 'Engineered and constructed a full-scale, load-bearing table fabricated entirely from corrugated cardboard using triangulated ribs, interlocking slots, and distributed load paths—with zero metal fasteners.',
         metrics: ['100% Corrugated Cardboard', 'Fastener-Free Interlocking', 'High Strength-to-Weight'],
         tools: ['Structural Mechanics', 'CAD Layout', 'Prototyping', 'Load Path Design'],
@@ -1447,26 +1527,36 @@
         navControls.classList.remove('flex');
       }
 
+      stage.innerHTML = '';
+
       if (item.type === 'image') {
         zoomBtn.classList.remove('hidden');
         zoomBtn.classList.add('inline-flex', 'items-center');
         zoomLabel.textContent = isMediaZoomed ? 'Reset Zoom' : 'Inspect Zoom';
 
-        const scaleClass = isMediaZoomed
-          ? 'scale-150 cursor-zoom-out'
-          : 'scale-100 cursor-zoom-in';
+        const wrapper = document.createElement('div');
+        wrapper.className = 'w-full h-full flex items-center justify-center overflow-auto rounded-xl bg-slate-900/90 p-2';
 
-        stage.innerHTML = `
-          <div class="w-full h-full flex items-center justify-center overflow-auto rounded-xl bg-slate-900/90 p-2">
-            <img
-              src="${item.src}"
-              alt="${item.caption}"
-              onclick="toggleMediaZoom()"
-              onerror="this.parentElement.innerHTML='<div class=\\'text-center p-6 text-slate-300 text-xs font-mono space-y-2\\'><i class=\\'fa-solid fa-image text-amber-400 text-2xl\\'></i><p class=\\'font-semibold text-white\\'>Place &ldquo;${item.src}&rdquo; next to index.html</p><p class=\\'text-slate-400\\'>Showing schematic fallback until image file is added.</p><div class=\\'pt-2\\'>${activeProject.schematic}</div></div>'"
-              class="max-h-96 w-auto max-w-full object-contain rounded-lg transition-transform duration-300 ${scaleClass}"
-            />
-          </div>
-        `;
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.caption;
+        img.className = isMediaZoomed
+          ? 'max-h-96 w-auto max-w-full object-contain rounded-lg transition-transform duration-300 scale-150 cursor-zoom-out mx-auto'
+          : 'max-h-96 w-auto max-w-full object-contain rounded-lg transition-transform duration-300 scale-100 cursor-zoom-in mx-auto';
+        img.addEventListener('click', toggleMediaZoom);
+        img.addEventListener('error', () => {
+          wrapper.innerHTML = `
+            <div class="text-center p-6 text-slate-300 text-xs font-mono space-y-2 w-full">
+              <i class="fa-solid fa-image text-amber-400 text-2xl"></i>
+              <p class="font-semibold text-white">Place "${item.src}" next to index.html</p>
+              <p class="text-slate-400">Showing schematic fallback until image file is added.</p>
+              <div class="pt-2 flex justify-center">${activeProject.schematic}</div>
+            </div>
+          `;
+        });
+
+        wrapper.appendChild(img);
+        stage.appendChild(wrapper);
       } else if (item.type === 'video') {
         isMediaZoomed = false;
         zoomBtn.classList.add('hidden');
@@ -1509,7 +1599,7 @@
         isMediaZoomed = false;
         zoomBtn.classList.add('hidden');
         zoomBtn.classList.remove('inline-flex', 'items-center');
-        stage.innerHTML = activeProject.schematic;
+        stage.innerHTML = `<div class="w-full flex items-center justify-center">${activeProject.schematic}</div>`;
       }
 
       renderMediaThumbnails();
